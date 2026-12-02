@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Изучение спроса на заданный товар — лабораторная 6</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>АИС «Изучение спроса на заданный товар»</h1>
+    <nav aria-label="Главное меню">
+      <a href="index.html?screen=home">Главная</a>
+      <a href="index.html?screen=products">Каталог</a>
+      <a href="index.html?screen=search">Поиск и отчёты</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="status" class="status" role="status" hidden></p>
+
+    <section id="home" class="screen">
+      <h2>Главная</h2>
+      <p>Учебный прототип автоматизированной информационной системы для изучения спроса на товары, работы с прайс-листами и анализа изменения цен.</p>
+      <ul>
+        <li><a href="index.html?screen=products">Каталог товаров</a> — просмотр, фильтрация, сортировка и добавление товаров.</li>
+        <li><a href="index.html?screen=search">Поиск и отчёты</a> — клиенты, цены категории и динамика стоимости по декадам.</li>
+      </ul>
+      <p class="muted">Лабораторная работа № 6. Логика интерфейса реализована на JavaScript и DOM без обработки событий: переходы выполняются по ссылкам и GET-формам с перезагрузкой страницы.</p>
+    </section>
+
+    <section id="products" class="screen">
+      <h2>Каталог товаров</h2>
+      <p><a class="button" href="index.html?screen=add-product">Добавить товар</a></p>
+
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="products">
+        <label>Наименование товара
+          <input type="search" name="product" value="">
+        </label>
+        <label>Категория
+          <select name="category" id="filter-category"></select>
+        </label>
+        <label>Порядок сортировки
+          <select name="sort">
+            <option value="name-asc">По названию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
+        </label>
+        <button type="submit">Применить</button>
+        <a href="index.html?screen=products">Сбросить</a>
+      </form>
+
+      <p id="catalog-summary" class="muted"></p>
+      <ul id="catalog-list" class="catalog"></ul>
+      <p id="catalog-empty" role="status" hidden>Товары не найдены.</p>
+      <nav id="catalog-pagination" class="pagination" aria-label="Страницы каталога"></nav>
+
+      <form action="index.html" method="get" class="reset-form">
+        <input type="hidden" name="screen" value="products">
+        <input type="hidden" name="action" value="reset">
+        <button type="submit" class="link-button">Сбросить демо-данные</button>
+      </form>
+    </section>
+
+    <section id="product" class="screen">
+      <h2>Карточка товара</h2>
+      <dl id="product-card"></dl>
+      <p class="actions">
+        <a class="button" id="product-edit" href="index.html?screen=products">Редактировать</a>
+        <a class="button danger" id="product-delete" href="index.html?screen=products">Удалить</a>
+      </p>
+      <p><a href="index.html?screen=products">В каталог</a></p>
+    </section>
+
+    <section id="add-product" class="screen">
+      <h2>Добавление товара</h2>
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="products">
+        <input type="hidden" name="action" value="add">
+        <label>Артикул <input type="text" name="article" required></label>
+        <label>Наименование товара <input type="text" name="product" required></label>
+        <label>Категория <input type="text" name="category" list="category-options" required></label>
+        <label>Предприятие <input type="text" name="company" required></label>
+        <label>Реквизиты предприятия <input type="text" name="company-details"></label>
+        <label>Номер прайс-листа <input type="text" name="price-list" required></label>
+        <label>Дата выпуска прайс-листа <input type="date" name="price-list-date" value="2026-09-19" required></label>
+        <label>Цена за единицу <input type="number" name="price" min="0" step="0.01" required></label>
+        <label>Количество <input type="number" name="quantity" min="0" step="1" required></label>
+        <button type="submit">Добавить</button>
+        <a href="index.html?screen=products">Отмена</a>
+      </form>
+      <datalist id="category-options"></datalist>
+    </section>
+
+    <section id="edit-product" class="screen">
+      <h2>Редактирование товара</h2>
+      <form id="edit-form" action="index.html" method="get">
+        <input type="hidden" name="screen" value="product">
+        <input type="hidden" name="action" value="update">
+        <input type="hidden" name="id" value="">
+        <label>Артикул <input type="text" name="article" required></label>
+        <label>Наименование товара <input type="text" name="product" required></label>
+        <label>Категория <input type="text" name="category" list="category-options" required></label>
+        <label>Предприятие <input type="text" name="company" required></label>
+        <label>Реквизиты предприятия <input type="text" name="company-details"></label>
+        <label>Номер прайс-листа <input type="text" name="price-list" required></label>
+        <label>Дата выпуска прайс-листа <input type="date" name="price-list-date" required></label>
+        <label>Цена за единицу <input type="number" name="price" min="0" step="0.01" required></label>
+        <label>Количество <input type="number" name="quantity" min="0" step="1" required></label>
+        <button type="submit">Сохранить</button>
+        <a id="edit-cancel" href="index.html?screen=products">Отмена</a>
+      </form>
+    </section>
+
+    <section id="delete-product" class="screen">
+      <h2>Удаление товара</h2>
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="products">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="id" value="">
+        <p>Удалить товар <strong id="delete-name"></strong> из каталога?</p>
+        <button type="submit" class="danger">Удалить</button>
+        <a id="delete-cancel" href="index.html?screen=products">Отмена</a>
+      </form>
+    </section>
+
+    <section id="search" class="screen">
+      <h2>Поиск и отчёты</h2>
+      <ul>
+        <li><a href="index.html?screen=clients">Клиенты, заказавшие товар на заданную дату</a></li>
+        <li><a href="index.html?screen=category">Товары категории и цены на заданную дату</a></li>
+        <li><a href="index.html?screen=price-history">Динамика стоимости товара по декадам</a></li>
+      </ul>
+    </section>
+
+    <section id="clients" class="screen">
+      <h2>Клиенты, заказавшие товар</h2>
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="clients-result">
+        <label>Товар <select name="product" id="clients-product" required></select></label>
+        <label>Дата заказа <input type="date" name="date" value="2026-09-19" required></label>
+        <button type="submit">Найти клиентов</button>
+        <a href="index.html?screen=search">К списку запросов</a>
+      </form>
+    </section>
+
+    <section id="clients-result" class="screen">
+      <h2>Клиенты и заказанное количество</h2>
+      <p id="clients-summary" class="muted"></p>
+      <table id="clients-table">
+        <thead>
+          <tr><th scope="col">Клиент</th><th scope="col">Количество</th></tr>
+        </thead>
+        <tbody id="clients-rows"></tbody>
+      </table>
+      <p id="clients-empty" role="status" hidden>Нет данных.</p>
+      <p><a id="clients-back" href="index.html?screen=clients">Изменить параметры запроса</a></p>
+    </section>
+
+    <section id="category" class="screen">
+      <h2>Товары категории и цены на заданную дату</h2>
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="category-result">
+        <label>Категория <input type="text" name="category" list="category-options" value="Пельмени" required></label>
+        <label>Дата цены <input type="date" name="date" value="2026-09-19" required></label>
+        <button type="submit">Показать цены</button>
+        <a href="index.html?screen=search">К списку запросов</a>
+      </form>
+    </section>
+
+    <section id="category-result" class="screen">
+      <h2>Товары категории и цены</h2>
+      <p id="category-summary" class="muted"></p>
+      <table id="category-table">
+        <thead>
+          <tr><th scope="col">Товар</th><th scope="col">Цена за упаковку, BYN</th></tr>
+        </thead>
+        <tbody id="category-rows"></tbody>
+      </table>
+      <p id="category-empty" role="status" hidden>Нет данных.</p>
+      <p><a id="category-back" href="index.html?screen=category">К форме запроса</a></p>
+    </section>
+
+    <section id="price-history" class="screen">
+      <h2>Динамика стоимости товара по декадам</h2>
+      <form action="index.html" method="get">
+        <input type="hidden" name="screen" value="price-history-result">
+        <label>Товар <select name="product" id="history-product"></select></label>
+        <label>Начальная дата <input type="date" name="start" value="2026-01-01" required></label>
+        <label>Конечная дата <input type="date" name="end" value="2026-12-31" required></label>
+        <button type="submit">Показать динамику</button>
+        <a href="index.html?screen=search">К списку запросов</a>
+      </form>
+    </section>
+
+    <section id="price-history-result" class="screen">
+      <h2>История цен по декадам</h2>
+      <p id="history-summary" class="muted"></p>
+      <table id="history-table">
+        <thead>
+          <tr><th scope="col">Декада</th><th scope="col">Дата, товар и цена за упаковку</th></tr>
+        </thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+      <p id="history-empty" role="status" hidden>За выбранный период записей нет.</p>
+      <p><a id="history-back" href="index.html?screen=price-history">Изменить товар или период</a></p>
+    </section>
+
+    <section id="error" class="screen">
+      <h2>Ошибка</h2>
+      <p id="error-message">Не удалось выполнить запрос.</p>
+      <p><a href="index.html?screen=home">На главную</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Лабораторная работа № 6. JavaScript + DOM без событий. Учебный прототип.</p>
+  </footer>
+</body>
+</html>
