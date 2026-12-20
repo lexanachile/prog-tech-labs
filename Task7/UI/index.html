@@ -8,26 +8,39 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>АИС «Изучение спроса на заданный товар»</h1>
-    <nav aria-label="Главное меню">
-      <a href="index.html?screen=home">Главная</a>
-      <a href="index.html?screen=products">Каталог</a>
-      <a href="index.html?screen=search">Поиск и отчёты</a>
+  <header class="site-header">
+    <a class="brand" href="index.html?screen=home" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">С</span>
+      <span class="brand-copy">
+        <h1 class="brand-title">Спрос</h1>
+        <span class="brand-subtitle">Изучение спроса на товар</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Главное меню">
+      <a class="nav-link" data-nav="home" href="index.html?screen=home">Главная</a>
+      <a class="nav-link" data-nav="products" href="index.html?screen=products">Каталог</a>
+      <a class="nav-link" data-nav="search" href="index.html?screen=search">Поиск и отчёты</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <p id="status" class="status" role="status" hidden></p>
 
     <section id="home" class="screen">
-      <h2>Главная</h2>
-      <p>Учебный прототип автоматизированной информационной системы для изучения спроса на товары, работы с прайс-листами и анализа изменения цен.</p>
-      <ul>
-        <li><a href="index.html?screen=products">Каталог товаров</a> — просмотр, фильтрация, сортировка и добавление товаров.</li>
-        <li><a href="index.html?screen=search">Поиск и отчёты</a> — клиенты, цены категории и динамика стоимости по декадам.</li>
+      <p class="eyebrow">Главная</p>
+      <h2>Спрос под контролем</h2>
+      <p class="lead">Учебный прототип автоматизированной информационной системы для изучения спроса на товары, работы с прайс-листами и анализа изменения цен.</p>
+      <ul class="feature-grid">
+        <li>
+          <a href="index.html?screen=products">Каталог товаров</a>
+          <span>Просмотр, фильтрация, сортировка и добавление товаров.</span>
+        </li>
+        <li>
+          <a href="index.html?screen=search">Поиск и отчёты</a>
+          <span>Клиенты, цены категории и динамика стоимости по декадам.</span>
+        </li>
       </ul>
-      <p class="muted">Лабораторная работа № 7. Интерфейс работает как одностраничное приложение: все действия и переходы обрабатываются событиями JavaScript без перезагрузки страницы.</p>
+      <p class="muted note">Лабораторная работа № 7. Интерфейс работает как одностраничное приложение: все действия и переходы обрабатываются событиями JavaScript без перезагрузки страницы.</p>
     </section>
 
     <section id="products" class="screen">
@@ -49,8 +62,10 @@
             <option value="price-desc">Сначала дороже</option>
           </select>
         </label>
-        <button type="submit">Применить</button>
-        <a href="index.html?screen=products">Сбросить</a>
+        <div class="form-actions">
+          <button type="submit">Применить</button>
+          <a href="index.html?screen=products">Сбросить</a>
+        </div>
       </form>
 
       <p id="catalog-summary" class="muted"></p>
@@ -89,8 +104,10 @@
         <label>Дата выпуска прайс-листа <input type="date" name="price-list-date" value="2026-09-19" required></label>
         <label>Цена за единицу <input type="number" name="price" min="0" step="0.01" required></label>
         <label>Количество <input type="number" name="quantity" min="0" step="1" required></label>
-        <button type="submit">Добавить</button>
-        <a href="index.html?screen=products">Отмена</a>
+        <div class="form-actions">
+          <button type="submit">Добавить</button>
+          <a class="button secondary" href="index.html?screen=products">Отмена</a>
+        </div>
       </form>
       <datalist id="category-options"></datalist>
     </section>
@@ -110,8 +127,10 @@
         <label>Дата выпуска прайс-листа <input type="date" name="price-list-date" required></label>
         <label>Цена за единицу <input type="number" name="price" min="0" step="0.01" required></label>
         <label>Количество <input type="number" name="quantity" min="0" step="1" required></label>
-        <button type="submit">Сохранить</button>
-        <a id="edit-cancel" href="index.html?screen=products">Отмена</a>
+        <div class="form-actions">
+          <button type="submit">Сохранить</button>
+          <a class="button secondary" id="edit-cancel" href="index.html?screen=products">Отмена</a>
+        </div>
       </form>
     </section>
 
@@ -122,14 +141,16 @@
         <input type="hidden" name="action" value="delete">
         <input type="hidden" name="id" value="">
         <p>Удалить товар <strong id="delete-name"></strong> из каталога?</p>
-        <button type="submit" class="danger">Удалить</button>
-        <a id="delete-cancel" href="index.html?screen=products">Отмена</a>
+        <div class="form-actions">
+          <button type="submit" class="danger">Удалить</button>
+          <a class="button secondary" id="delete-cancel" href="index.html?screen=products">Отмена</a>
+        </div>
       </form>
     </section>
 
     <section id="search" class="screen">
       <h2>Поиск и отчёты</h2>
-      <ul>
+      <ul class="report-list">
         <li><a href="index.html?screen=clients">Клиенты, заказавшие товар на заданную дату</a></li>
         <li><a href="index.html?screen=category">Товары категории и цены на заданную дату</a></li>
         <li><a href="index.html?screen=price-history">Динамика стоимости товара по декадам</a></li>
@@ -142,8 +163,10 @@
         <input type="hidden" name="screen" value="clients-result">
         <label>Товар <select name="product" id="clients-product" required></select></label>
         <label>Дата заказа <input type="date" name="date" value="2026-09-19" required></label>
-        <button type="submit">Найти клиентов</button>
-        <a href="index.html?screen=search">К списку запросов</a>
+        <div class="form-actions">
+          <button type="submit">Найти клиентов</button>
+          <a href="index.html?screen=search">К списку запросов</a>
+        </div>
       </form>
     </section>
 
@@ -166,8 +189,10 @@
         <input type="hidden" name="screen" value="category-result">
         <label>Категория <input type="text" name="category" list="category-options" value="Пельмени" required></label>
         <label>Дата цены <input type="date" name="date" value="2026-09-19" required></label>
-        <button type="submit">Показать цены</button>
-        <a href="index.html?screen=search">К списку запросов</a>
+        <div class="form-actions">
+          <button type="submit">Показать цены</button>
+          <a href="index.html?screen=search">К списку запросов</a>
+        </div>
       </form>
     </section>
 
@@ -191,8 +216,10 @@
         <label>Товар <select name="product" id="history-product"></select></label>
         <label>Начальная дата <input type="date" name="start" value="2026-01-01" required></label>
         <label>Конечная дата <input type="date" name="end" value="2026-12-31" required></label>
-        <button type="submit">Показать динамику</button>
-        <a href="index.html?screen=search">К списку запросов</a>
+        <div class="form-actions">
+          <button type="submit">Показать динамику</button>
+          <a href="index.html?screen=search">К списку запросов</a>
+        </div>
       </form>
     </section>
 
@@ -216,8 +243,9 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>Лабораторная работа № 7. Обработка событий. Учебный прототип.</p>
+    <p class="footer-meta">Спрос · 2026</p>
   </footer>
 </body>
 </html>

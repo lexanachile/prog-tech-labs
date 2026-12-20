@@ -974,6 +974,7 @@ function renderRoute(params) {
   const element = document.getElementById(requested);
   const screen = element && element.classList.contains("screen") ? requested : "home";
 
+  document.body.dataset.screen = screen;
   activateScreen(screen);
 
   const render = renderers[screen] || renderers.home;
